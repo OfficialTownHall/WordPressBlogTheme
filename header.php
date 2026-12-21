@@ -6,10 +6,10 @@
 <body <?php body_class(); ?>><?php wp_body_open(); ?>
 <a class="skip-link screen-reader-text" href="#main"><?php esc_html_e('Skip to content','townhall-blog'); ?></a>
 <div class="topbar"><div class="wrap"><span class="topbar-tagline"><?php esc_html_e('Democratic governance for member organizations','townhall-blog'); ?></span>
-<span class="topbar-links"><a href="tel:+15615382403">&#9742; (561) 538-2403</a><span class="topbar-divider" aria-hidden="true"></span>
+<span class="topbar-links"><a href="https://townhall.software/contact"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:5px" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg><?php esc_html_e('Contact Us','townhall-blog'); ?></a><span class="topbar-divider" aria-hidden="true"></span>
 <a href="https://github.com/OfficialTownHall/TownHall" target="_blank" rel="noreferrer">GitHub</a></span></div></div>
 <header><div class="wrap nav">
-<?php if(has_custom_logo()): the_custom_logo(); else: ?><a class="logo" href="<?php echo esc_url(home_url('/')); ?>"><img src="<?php echo esc_url(get_template_directory_uri().'/assets/images/app-logo.svg'); ?>" alt="<?php echo esc_attr(get_bloginfo('name')); ?>"></a><?php endif; ?>
+<?php $th_logo_id=get_theme_mod('custom_logo'); $th_logo_url=$th_logo_id?wp_get_attachment_image_url($th_logo_id,'full'):get_template_directory_uri().'/assets/images/app-logo.svg'; ?><a class="logo" href="https://townhall.software"><img src="<?php echo esc_url($th_logo_url); ?>" alt="<?php echo esc_attr(get_bloginfo('name')); ?>"></a>
 <button class="burger" id="burger" aria-label="<?php esc_attr_e('Menu','townhall-blog'); ?>" aria-expanded="false">&#9776;</button>
 <nav class="menu" id="menu" aria-label="<?php esc_attr_e('Primary','townhall-blog'); ?>">
 <?php if(has_nav_menu('primary')){ wp_nav_menu(['theme_location'=>'primary','container'=>false,'items_wrap'=>'%3$s','fallback_cb'=>false]); } else { townhall_blog_fallback_menu(); } ?>

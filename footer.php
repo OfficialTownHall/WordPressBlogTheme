@@ -4,9 +4,9 @@
 <div class="footer-actions"><a class="btn" href="https://townhall.software/demo">&#9654; <?php esc_html_e('View Demo','townhall-blog'); ?></a>
 <a class="btn amber" href="#" data-open="#downloadModal"><?php esc_html_e('Download TownHall','townhall-blog'); ?></a></div></div>
 <div class="foot">
-<div class="footer-brand"><a href="<?php echo esc_url(home_url('/')); ?>"><img src="<?php echo esc_url(get_template_directory_uri().'/assets/images/app-logo-footer.svg'); ?>" alt="TownHall" style="height:52px" loading="lazy"></a>
+<div class="footer-brand"><a href="https://townhall.software"><img src="<?php echo esc_url(get_template_directory_uri().'/assets/images/app-logo-footer.svg'); ?>" alt="TownHall" style="height:52px" loading="lazy"></a>
 <p><?php esc_html_e('Petitions, voting, meetings, forums, projects and member profiles — in one governance home for member organizations.','townhall-blog'); ?></p>
-<div class="footer-contact"><a href="tel:+15615382403">&#9742; (561) 538-2403</a><span><?php esc_html_e('Questions about TownHall? Call us.','townhall-blog'); ?></span></div></div>
+</div>
 <?php foreach([['footer-explore','Explore'],['footer-help','Get Help'],['footer-start','Get Started']] as $m): ?>
 <nav aria-label="<?php echo esc_attr($m[1]); ?>"><h3><?php echo esc_html($m[1]); ?></h3>
 <?php if(has_nav_menu($m[0])): wp_nav_menu(['theme_location'=>$m[0],'container'=>false]); else: ?><ul>
@@ -15,9 +15,8 @@
 <li><a href="https://github.com/OfficialTownHall/TownHall" target="_blank" rel="noreferrer">GitHub Repository</a></li></ul><?php endif; ?></nav>
 <?php endforeach; ?>
 </div>
-<div class="footer-bottom"><div class="footer-legal"><span>&copy; <?php echo esc_html(date('Y')); ?> <?php bloginfo('name'); ?> &middot; TownHall</span>
-<a href="tel:+15615382403">&#9742; (561) 538-2403</a></div>
-<div class="social" aria-label="Social media">
+<div class="footer-bottom"><div class="footer-legal"><span>&copy; <?php echo esc_html(date('Y')); ?> <?php bloginfo('name'); ?> &middot; TownHall</span></div>
+<div class="social" style="margin-left:auto" aria-label="Social media">
 <a href="https://facebook.com/OfficialTownHall" target="_blank" rel="noopener noreferrer" aria-label="Facebook">f</a>
 <a href="https://linkedin.com/company/officialtownhall" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">in</a>
 <a href="https://www.youtube.com/@OfficialTownHallApp" target="_blank" rel="noopener noreferrer" aria-label="YouTube">&#9654;</a>
