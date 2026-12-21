@@ -14,9 +14,9 @@ add_action('after_setup_theme','townhall_blog_setup');
 function townhall_blog_assets(){
  wp_enqueue_style('townhall-fonts','https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap',[],null);
  wp_enqueue_style('townhall-promo',get_template_directory_uri().'/assets/css/promo.css',[],'1.0.2');
- wp_enqueue_style('townhall-blog',get_template_directory_uri().'/assets/css/blog.css',['townhall-promo'],'1.2.3');
+ wp_enqueue_style('townhall-blog',get_template_directory_uri().'/assets/css/blog.css',['townhall-promo'],'1.2.4');
  wp_enqueue_style('townhall-style',get_stylesheet_uri(),['townhall-blog'],'1.0.1');
- wp_enqueue_script('townhall-blog',get_template_directory_uri().'/assets/js/theme.js',[],'1.2.3',true);
+ wp_enqueue_script('townhall-blog',get_template_directory_uri().'/assets/js/theme.js',[],'1.2.4',true);
  if(is_singular()&&comments_open()&&get_option('thread_comments')) wp_enqueue_script('comment-reply');
 }
 add_action('wp_enqueue_scripts','townhall_blog_assets');
@@ -25,6 +25,15 @@ function townhall_blog_widgets(){
  register_sidebar(['name'=>__('Footer Newsletter','townhall-blog'),'id'=>'footer-newsletter','before_widget'=>'<div class="th-footer-widget">','after_widget'=>'</div>','before_title'=>'<h3>','after_title'=>'</h3>']);
 }
 add_action('widgets_init','townhall_blog_widgets');
+function townhall_blog_remove_footer_documentation($items,$args){
+ if(empty($args->theme_location)||strpos($args->theme_location,'footer-')!==0) return $items;
+ return array_values(array_filter($items,function($item){
+  $title=trim(wp_strip_all_tags($item->title));
+  $path=trim((string)parse_url($item->url,PHP_URL_PATH),'/');
+  return strcasecmp($title,'Documentation')!==0 && $path!=='docs';
+ }));
+}
+add_filter('wp_nav_menu_objects','townhall_blog_remove_footer_documentation',10,2);
 function townhall_blog_excerpt_length(){return 32;} add_filter('excerpt_length','townhall_blog_excerpt_length');
 function townhall_blog_meta(){ ?>
  <p class="th-meta"><span class="th-meta-label"><?php esc_html_e('Author:','townhall-blog'); ?></span> <?php the_author_posts_link(); ?>
