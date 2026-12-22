@@ -13,10 +13,10 @@ function townhall_blog_setup(){
 add_action('after_setup_theme','townhall_blog_setup');
 function townhall_blog_assets(){
  wp_enqueue_style('townhall-fonts','https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap',[],null);
- wp_enqueue_style('townhall-promo',get_template_directory_uri().'/assets/css/promo.css',[],'1.0.2');
- wp_enqueue_style('townhall-blog',get_template_directory_uri().'/assets/css/blog.css',['townhall-promo'],'1.2.4');
+ wp_enqueue_style('townhall-promo',get_template_directory_uri().'/assets/css/promo.css',[],'1.0.3');
+ wp_enqueue_style('townhall-blog',get_template_directory_uri().'/assets/css/blog.css',['townhall-promo'],'1.2.5');
  wp_enqueue_style('townhall-style',get_stylesheet_uri(),['townhall-blog'],'1.0.1');
- wp_enqueue_script('townhall-blog',get_template_directory_uri().'/assets/js/theme.js',[],'1.2.4',true);
+ wp_enqueue_script('townhall-blog',get_template_directory_uri().'/assets/js/theme.js',[],'1.2.5',true);
  if(is_singular()&&comments_open()&&get_option('thread_comments')) wp_enqueue_script('comment-reply');
 }
 add_action('wp_enqueue_scripts','townhall_blog_assets');
@@ -48,8 +48,31 @@ function townhall_blog_fallback_menu(){ $base='https://townhall.software/'; ?>
  <a href="<?php echo esc_url($base.'support'); ?>"><?php esc_html_e('Support','townhall-blog'); ?></a>
  <a href="<?php echo esc_url($base.'about'); ?>"><?php esc_html_e('About','townhall-blog'); ?></a>
  <a href="<?php echo esc_url(home_url('/')); ?>" class="active" aria-current="page"><?php esc_html_e('Blog','townhall-blog'); ?></a>
- <a class="btn" href="<?php echo esc_url($base.'#download'); ?>"><?php esc_html_e('Download','townhall-blog'); ?></a>
+ <a class="btn" href="#" data-open="#downloadModal"><?php esc_html_e('Download','townhall-blog'); ?></a>
 <?php }
+
+
+/* Download menu items open the same Download ZIP / Visit GitHub modal as
+   townhall.software, instead of linking away to a #download anchor. Applies
+   to any assigned menu item titled "Download"/"Download TownHall" or whose
+   URL ends in #download, in the primary and footer menus. */
+function townhall_blog_download_menu_link($atts,$item,$args){
+ $title=trim(wp_strip_all_tags($item->title));
+ $url=isset($atts['href'])?$atts['href']:'';
+ $is_download = in_array(strtolower($title),['download','download townhall'],true)
+  || substr(rtrim($url,'/'),-9)==='#download';
+ if(!$is_download) return $atts;
+ $atts['href']='#';
+ $atts['data-open']='#downloadModal';
+ unset($atts['target']);
+ if(!empty($args->theme_location) && 'primary'===$args->theme_location){
+  $classes=isset($atts['class'])?preg_split('/\s+/',$atts['class']):[];
+  if(!in_array('btn',$classes,true)) $classes[]='btn';
+  $atts['class']=implode(' ',array_filter($classes));
+ }
+ return $atts;
+}
+add_filter('nav_menu_link_attributes','townhall_blog_download_menu_link',10,3);
 
 /* Featured blog post: checkbox in the right-hand options on the Edit Post
    screen. Checked posts appear in the blog index primary slider. */
