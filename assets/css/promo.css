@@ -103,3 +103,6 @@ footer nav ul{list-style:none;margin:0;padding:0;display:grid;gap:11px}footer na
 #videoModal video{flex:1;min-height:0;object-fit:contain}
 @media(max-width:640px){#videoModal .dl-head h2{margin-right:104px}#videoModal .dl-head .eyebrow{margin-right:104px;font-size:11px;letter-spacing:.12em}#videoModal .dl-head .modal-actions{top:14px;right:14px}}
 .footer-news input::placeholder{color:#334155;opacity:1}
+
+/* Docs top-bar link: keep Contact Us, Docs and GitHub visible on phones. */
+@media(max-width:640px){.topbar .wrap{gap:6px}.topbar-links{gap:7px}.topbar a{gap:2px}.topbar svg{width:12px;height:12px}.topbar-tagline::after{content:"Governance";font-size:11px}}

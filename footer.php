@@ -11,7 +11,7 @@
 <nav aria-label="<?php echo esc_attr($m[1]); ?>"><h3><?php echo esc_html($m[1]); ?></h3>
 <?php if(has_nav_menu($m[0])): wp_nav_menu(['theme_location'=>$m[0],'container'=>false]); else: ?><ul>
 <li><a href="https://townhall.software/">Home</a></li><li><a href="https://townhall.software/features">Features</a></li>
-<li><a href="https://townhall.software/support">Support &amp; User Guide</a></li><li><a href="<?php echo esc_url(home_url('/')); ?>">Blog</a></li>
+<li><a href="https://townhall.software/support">Support &amp; User Guide</a></li><li><a href="https://townhall.software/support">Docs</a></li><li><a href="<?php echo esc_url(home_url('/')); ?>">Blog</a></li>
 <li><a href="https://github.com/OfficialTownHall/TownHall" target="_blank" rel="noreferrer">GitHub Repository</a></li></ul><?php endif; ?></nav>
 <?php endforeach; ?>
 </div>
