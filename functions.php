@@ -13,7 +13,7 @@ function townhall_blog_setup(){
 add_action('after_setup_theme','townhall_blog_setup');
 function townhall_blog_assets(){
  wp_enqueue_style('townhall-fonts','https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap',[],null);
- wp_enqueue_style('townhall-promo',get_template_directory_uri().'/assets/css/promo.css',[],'1.0.3');
+ wp_enqueue_style('townhall-promo',get_template_directory_uri().'/assets/css/promo.css',[],'1.0.4');
  wp_enqueue_style('townhall-blog',get_template_directory_uri().'/assets/css/blog.css',['townhall-promo'],'1.2.6');
  wp_enqueue_style('townhall-style',get_stylesheet_uri(),['townhall-blog'],'1.0.1');
  wp_enqueue_script('townhall-blog',get_template_directory_uri().'/assets/js/theme.js',[],'1.2.6',true);

@@ -1,0 +1,12 @@
+# Muse GitHub snapshot staging / sync metadata (never commit)
+.temp-*/
+*.b64
+*.muse-github-snapshot-sync.json
+*.muse-github-snapshot-sync.json.tmp-*
+
+# OS / editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*~
