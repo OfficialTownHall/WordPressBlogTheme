@@ -15,7 +15,7 @@
 <li><a href="https://github.com/OfficialTownHall/TownHall" target="_blank" rel="noreferrer">GitHub Repository</a></li></ul><?php endif; ?></nav>
 <?php endforeach; ?>
 </div>
-<div class="footer-bottom"><div class="footer-legal"><span>&copy; <?php echo esc_html(date('Y')); ?> <?php bloginfo('name'); ?> &middot; TownHall</span></div>
+<div class="footer-bottom"><div class="footer-legal"><span>&copy; <?php echo esc_html(date('Y')); ?> <?php echo esc_html(get_bloginfo('name')); ?> &middot; TownHall</span></div>
 <div class="social" style="margin-left:auto" aria-label="Social media">
 <a href="https://facebook.com/OfficialTownHall" target="_blank" rel="noopener noreferrer" aria-label="Facebook">f</a>
 <a href="https://linkedin.com/company/officialtownhall" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">in</a>

@@ -14,9 +14,9 @@ add_action('after_setup_theme','townhall_blog_setup');
 function townhall_blog_assets(){
  wp_enqueue_style('townhall-fonts','https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap',[],null);
  wp_enqueue_style('townhall-promo',get_template_directory_uri().'/assets/css/promo.css',[],'1.0.4');
- wp_enqueue_style('townhall-blog',get_template_directory_uri().'/assets/css/blog.css',['townhall-promo'],'1.2.6');
+ wp_enqueue_style('townhall-blog',get_template_directory_uri().'/assets/css/blog.css',['townhall-promo'],'1.2.8');
  wp_enqueue_style('townhall-style',get_stylesheet_uri(),['townhall-blog'],'1.0.1');
- wp_enqueue_script('townhall-blog',get_template_directory_uri().'/assets/js/theme.js',[],'1.2.6',true);
+ wp_enqueue_script('townhall-blog',get_template_directory_uri().'/assets/js/theme.js',[],'1.2.8',true);
  if(is_singular()&&comments_open()&&get_option('thread_comments')) wp_enqueue_script('comment-reply');
 }
 add_action('wp_enqueue_scripts','townhall_blog_assets');
@@ -79,7 +79,7 @@ add_filter('nav_menu_link_attributes','townhall_blog_download_menu_link',10,3);
 function townhall_blog_register_featured_meta(){
  register_post_meta('post','_townhall_featured_post',[
   'type'=>'boolean','single'=>true,'default'=>false,'show_in_rest'=>true,
-  'auth_callback'=>function(){ return current_user_can('edit_posts'); },
+  'auth_callback'=>function($allowed,$meta_key,$object_id){ return current_user_can('edit_post',$object_id); },
  ]);
 }
 add_action('init','townhall_blog_register_featured_meta');
@@ -304,7 +304,7 @@ function townhall_blog_social_meta(){
   if ($d['tags']) $schema['keywords'] = implode(', ', $d['tags']);
  }
  printf('<script type="application/ld+json">%s</script>' . "\n",
-  wp_json_encode($schema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE));
+  wp_json_encode($schema, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE));
 }
 add_action('wp_head', 'townhall_blog_social_meta', 5);
 function townhall_blog_og_prefix($output){
